@@ -38,7 +38,7 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
-        <!-- https://mvnrepository.com/artifact/software.amazon.awss -->
+        <!-- https://mvnrepository.com/artifact/software.amazon.awssssss -->
         <dependency>
             <groupId>software.amazon.awssdk</groupId>
             <artifactId>appconfig</artifactId>
