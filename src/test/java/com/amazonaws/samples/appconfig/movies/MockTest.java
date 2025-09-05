@@ -12,47 +12,41 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.mock;
 
-
 public class MockTest {
 
     @Test
     public void testList() {
-
         List<String> mocklist = mock(List.class);
-
         when(mocklist.get(anyInt())).thenReturn("Movies");
-
-        assertEquals("Movies", mocklist.getFirst());
+        assertEquals("Movies", mocklist.get(0));
         assertEquals("Movies", mocklist.get(1));
         assertEquals("Movies", mocklist.get(2));
     }
 
     @Test
     public void creatingASpyOnArrayList() {
-        List<String> listSpy = spy(ArrayList.class);
+        List<String> listSpy = spy(new ArrayList<String>());
         listSpy.add("Paid");
         listSpy.add("Movies");
         verify(listSpy).add("Paid");
         verify(listSpy).add("Movies");
         assertEquals(2, listSpy.size());
-        assertEquals("Paid", listSpy.getFirst());
+        assertEquals("Paid", listSpy.get(0));
     }
 
     @Test
     public void letsMockListSizeWithMultipleReturnValues() {
         List list = mock(List.class);
         Mockito.when(list.size()).thenReturn(10).thenReturn(20);
-        assertEquals(10, list.size()); // First Call
-        assertEquals(20, list.size()); // Second Call
+        assertEquals(10, list.size());
+        assertEquals(20, list.size());
     }
 
     @Test
     public void letsMockListGet() {
-
         List<String> list = mock(List.class);
-
-        Mockito.when(list.getFirst()).thenReturn("PaidMovies");
-        assertEquals("PaidMovies", list.getFirst());
+        Mockito.when(list.get(0)).thenReturn("PaidMovies");
+        assertEquals("PaidMovies", list.get(0));
         assertNull(list.get(1));
     }
 }
